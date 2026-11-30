@@ -1,54 +1,50 @@
 // app.js: monta a aplicação Express (middlewares e rotas).
-import authRoutes from './routes/authRoutes.js';
 import express from 'express';
+import cors from 'cors';
+import authRoutes from './routes/authRoutes.js';
 import categoriasRoutes from './routes/categoriasRoutes.js';
 import servicosRoutes from './routes/servicosRoutes.js';
-import usuariosRoutes from './routes/usuariosRoutes.js';
 import { ErroApi } from './erros.js';
-
 
 const app = express();
 
+// Libera o front-end (outro endereço) para chamar a API
+app.use(cors());
 // Permite receber JSON no corpo das requisições (req.body)
 app.use(express.json());
 
-// Rota de saúde
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', horario: new Date().toISOString() });
 });
 
-// Rota raiz: apresenta a API BurberHub
 app.get('/', (req, res) => {
   res.json({
-    nome: 'BurberHub',
-    versao: '0.2.0',
+    nome: 'API Agendamento de Serviços',
+    versao: '1.0.0',
     rotas: [
+      'POST /api/auth/cadastro',
+      'POST /api/auth/login',
+      'GET /api/auth/me',
+      'GET /api/categorias',
+      'POST /api/categorias',
       'GET /api/servicos',
       'GET /api/servicos/:id',
       'POST /api/servicos',
       'PUT /api/servicos/:id',
       'DELETE /api/servicos/:id',
-      'GET /api/categorias',
-      'GET /api/categorias/:id',
-      'GET /api/usuarios',
-      'GET /api/usuarios/:id',
     ],
   });
 });
 
-// Liga as rotas de cada recurso
+app.use('/api/auth', authRoutes);
 app.use('/api/categorias', categoriasRoutes);
 app.use('/api/servicos', servicosRoutes);
-app.use('/api/usuarios', usuariosRoutes);
 
-app.use('/api/auth', authRoutes);
-
-// Qualquer rota que não existe: 404 em JSON
+// Rota que não existe: 404 no mesmo formato dos outros erros
 app.use((req, res) => {
   res.status(404).json({ erro: `Rota ${req.method} ${req.path} não existe` });
 });
 
-// Tratamento de erros: JSON mal escrito ou falha inesperada (sempre por último)
 // Tratamento de erros: sempre o último app.use. Todo erro sai no mesmo formato.
 app.use((erro, req, res, next) => {
   // erros que nós mesmos lançamos com throw new ErroApi(...)
