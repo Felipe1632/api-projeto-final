@@ -1,4 +1,5 @@
 // app.js: monta a aplicação Express (middlewares e rotas).
+import authRoutes from './routes/authRoutes.js';
 import express from 'express';
 import categoriasRoutes from './routes/categoriasRoutes.js';
 import servicosRoutes from './routes/servicosRoutes.js';
@@ -39,6 +40,8 @@ app.get('/', (req, res) => {
 app.use('/api/categorias', categoriasRoutes);
 app.use('/api/servicos', servicosRoutes);
 app.use('/api/usuarios', usuariosRoutes);
+
+app.use('/api/auth', authRoutes);
 
 // Qualquer rota que não existe: 404 em JSON
 app.use((req, res) => {
