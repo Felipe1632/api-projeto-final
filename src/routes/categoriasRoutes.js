@@ -1,18 +1,11 @@
+// Routes de categorias: listar é livre; cadastrar exige login.
 import { Router } from 'express';
-import {
-  listar,
-  buscarPorId,
-  criar,
-  atualizar,
-  excluir,
-} from '../controllers/categoriasController.js';
+import { listar, criar } from '../controllers/categoriasController.js';
+import { autenticar } from '../middlewares/autenticar.js';
 
 const router = Router();
 
 router.get('/', listar);
-router.get('/:id', buscarPorId);
-router.post('/', criar);
-router.put('/:id', atualizar);
-router.delete('/:id', excluir);
+router.post('/', autenticar, criar);
 
 export default router;
