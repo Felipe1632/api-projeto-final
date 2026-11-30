@@ -15,19 +15,19 @@
           "request": {
             "method": "GET",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"Tratamento Facial\"\r\n}"
+            },
             "url": {
-              "raw": ""
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Buscar categoria por ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/api/categorias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categorias"
+              ]
             }
           },
           "response": []
@@ -38,10 +38,14 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.collectionVariables.set('novaCategoriaId', pm.response.json().id);"
-                ]
+                  "const dados = pm.response.json();\r",
+                  "pm.collectionVariables.set('novaCategoriaId', dados.id);\r",
+                  "pm.collectionVariables.set('novaCategoria', dados.nome);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -50,7 +54,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"nome\": \"Tratamento Facial\"\r\n}",
+              "raw": "{\"nome\": \"Teste {{$timestamp}}\"}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -71,6 +75,25 @@
           "response": []
         },
         {
+          "name": "Buscar categoria por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categorias/{{novaCategoriaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categorias",
+                "{{novaCategoriaId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Atualizar categoria",
           "request": {
             "method": "PUT",
@@ -85,14 +108,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/categorias/1",
+              "raw": "{{baseUrl}}/api/categorias/{{novaCategoriaId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "categorias",
-                "1"
+                "{{novaCategoriaId}}"
               ]
             }
           },
@@ -104,14 +127,14 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/categorias/1",
+              "raw": "{{baseUrl}}/api/categorias/{{novaCategoriaId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "categorias",
-                "1"
+                "{{novaCategoriaId}}"
               ]
             }
           },
@@ -128,7 +151,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/api/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
             }
           },
           "response": []
@@ -139,7 +169,15 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/api/usuarios/{{novoUsuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "{{novoUsuarioId}}"
+              ]
             }
           },
           "response": []
@@ -150,10 +188,12 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.collectionVariables.set('novoUsuarioId', pm.response.json().id);"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -193,7 +233,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/api/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicos"
+              ]
             }
           },
           "response": []
@@ -203,8 +250,20 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
+            "body": {
+              "mode": "raw",
               "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/servicos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicos",
+                "1"
+              ]
             }
           },
           "response": []
@@ -215,10 +274,12 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.collectionVariables.set('novoId', pm.response.json().id);"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -289,6 +350,60 @@
                 "api",
                 "servicos",
                 "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar com tipos errados",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": 123, \"categoriaId\": \"1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar com categoria inexistente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Barba\", \"duracaoMin\": 15, \"preco\": 20.0, \"categoriaId\": 999999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicos"
               ]
             }
           },
@@ -489,16 +604,52 @@
       "response": []
     }
   ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
   "variable": [
     {
       "key": "baseUrl",
       "value": ""
     },
     {
+      "key": "novoUsuarioId",
       "value": ""
     },
     {
-      "key": "novoUsuarioId",
+      "key": "novaCategoriaId",
+      "value": ""
+    },
+    {
+      "key": "novaCategoria",
+      "value": ""
+    },
+    {
+      "key": "novoId",
+      "value": ""
+    },
+    {
       "value": ""
     }
   ]

@@ -1,17 +1,16 @@
-# API do projeto final
+# BarberHub API (`api-projeto-final`)
 
-> Troque este título pelo nome do seu sistema e escreva, em uma frase, o que ele resolve e para quem.
+API RESTful desenvolvida em Node.js, Express e Prisma ORM para gerenciamento de categorias, usuários e serviços de barbearia.
 
-API REST desenvolvida no Curso Técnico em Desenvolvimento de Sistemas (SENAI), com Node.js e Express.
+## Tecnologias
 
-## Como abrir
+- **Node.js** & **Express**
+- **Prisma ORM**
+- **PostgreSQL**
+- **Postman** (coleção de testes automatizados em `postman/`)
 
-Neste repositório: **Code > Codespaces > Create codespace on main** (ou abra o codespace que já existe).
+## Como executar localmente
 
-## Como rodar
-
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
+1. Instale as dependências:
+   ```bash
+   npm install
