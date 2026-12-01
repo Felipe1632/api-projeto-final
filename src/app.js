@@ -9,7 +9,9 @@ import { ErroApi } from './erros.js';
 const app = express();
 
 // Libera o front-end (outro endereço) para chamar a API
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:3000', 'https://barber-hub-green.vercel.app'],
+}));
 // Permite receber JSON no corpo das requisições (req.body)
 app.use(express.json());
 
