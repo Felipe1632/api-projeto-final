@@ -5,8 +5,11 @@ import authRoutes from './routes/authRoutes.js';
 import categoriasRoutes from './routes/categoriasRoutes.js';
 import servicosRoutes from './routes/servicosRoutes.js';
 import { ErroApi } from './erros.js';
+import agendamentosRoutes from './routes/agendamentosRoutes.js';
 
 const app = express();
+
+app.use('/api/agendamentos', agendamentosRoutes);
 
 // Libera o front-end (outro endereço) para chamar a API
 app.use(cors({

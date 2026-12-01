@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import { prisma } from '../lib/prisma.js';
 import { ErroApi } from '../erros.js';
 
-const publico = { id: true, nome: true, email: true, criadoEm: true };
+const publico = { id: true, nome: true, email: true, perfil: true, criadoEm: true };
 
 // POST /api/auth/cadastro
 export async function cadastrar(req, res) {
@@ -37,11 +37,14 @@ export async function login(req, res) {
   }
 
   const token = jwt.sign(
-    { id: usuario.id, nome: usuario.nome },
+    { id: usuario.id, nome: usuario.nome, perfil: usuario.perfil },
     process.env.JWT_SECRET,
     { expiresIn: '8h' },
   );
-  res.json({ token, usuario: { id: usuario.id, nome: usuario.nome, email: usuario.email } });
+  res.json({
+    token,
+    usuario: { id: usuario.id, nome: usuario.nome, email: usuario.email, perfil: usuario.perfil },
+  });
 }
 
 // GET /api/auth/me
