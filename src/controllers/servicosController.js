@@ -54,26 +54,27 @@ export async function criar(req, res) {
 
 // PUT /api/servicos/:id
 export async function atualizar(req, res) {
-  const id = lerId(req.params.id);
-  await buscarOuFalhar(id);
+  const id = Number(req.params.id);
+  const { nome, descricao, duracaoMin, preco, status, imagemUrl, categoriaId } = req.body ?? {};
 
   const dados = req.body ?? {};
   validarServico(dados, true);
   await conferirCategoria(dados.categoriaId);
 
-  const atualizado = await prisma.servico.update({
+  const servico = await prisma.servico.update({
     where: { id },
     data: {
-      ...(dados.nome !== undefined && { nome: dados.nome.trim() }),
-      duracaoMin: dados.duracaoMin,
-      preco: dados.preco,
-      status: dados.status,
-      categoriaId: dados.categoriaId,
+      nome: nome.trim(),
+      descricao: descricao?.trim() || null,
+      duracaoMin: Number(duracaoMin),
+      preco: Number(preco),
+      status: status || 'ativo',
+      imagemUrl: imagemUrl?.trim() || null, // <-- Garanta que esta linha está aqui!
+      categoriaId: Number(categoriaId),
     },
-    include: incluir,
   });
 
-  res.json(atualizado);
+  res.json(servico);
 }
 
 // DELETE /api/servicos/:id

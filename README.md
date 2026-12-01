@@ -2,7 +2,7 @@
 
 Sistema web completo para exibição e gerenciamento de serviços de barbearia. Visitantes podem navegar pelo catálogo, filtrar serviços por categoria, ordenar por preço ou duração e visualizar detalhes completos de cada atendimento. Usuários autenticados têm acesso ao painel administrativo para cadastrar, editar e excluir serviços e categorias.
 
-**Autor:** Felipe  
+**Autor:** Felipe Souza 
 **Curso:** Desenvolvimento Web — SENAI Londrina/PR  
 
 ---
