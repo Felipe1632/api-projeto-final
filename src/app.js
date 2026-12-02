@@ -1,15 +1,12 @@
-// app.js: monta a aplicação Express (middlewares e rotas).
 import express from 'express';
 import cors from 'cors';
 import authRoutes from './routes/authRoutes.js';
 import categoriasRoutes from './routes/categoriasRoutes.js';
 import servicosRoutes from './routes/servicosRoutes.js';
-import { ErroApi } from './erros.js';
 import agendamentosRoutes from './routes/agendamentosRoutes.js';
+import { ErroApi } from './erros.js';
 
 const app = express();
-
-app.use('/api/agendamentos', agendamentosRoutes);
 
 // Libera o front-end (outro endereço) para chamar a API
 app.use(cors({
@@ -37,6 +34,9 @@ app.get('/', (req, res) => {
       'POST /api/servicos',
       'PUT /api/servicos/:id',
       'DELETE /api/servicos/:id',
+      'GET /api/agendamentos',
+      'POST /api/agendamentos',
+      'PATCH /api/agendamentos/:id/status',
     ],
   });
 });
@@ -44,6 +44,7 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/categorias', categoriasRoutes);
 app.use('/api/servicos', servicosRoutes);
+app.use('/api/agendamentos', agendamentosRoutes);
 
 // Rota que não existe: 404 no mesmo formato dos outros erros
 app.use((req, res) => {
