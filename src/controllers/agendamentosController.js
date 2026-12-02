@@ -9,7 +9,12 @@ const incluirDetalhes = {
 
 // GET /api/agendamentos
 export async function listar(req, res) {
-  const filtro = req.usuario.perfil === 'BARBEIRO'
+  const usuarioAtual = await prisma.usuario.findUnique({
+    where: { id: req.usuario.id },
+    select: { id: true, perfil: true },
+  });
+
+  const filtro = usuarioAtual?.perfil === 'BARBEIRO'
     ? { barbeiroId: req.usuario.id }
     : { usuarioId: req.usuario.id };
 
