@@ -2,7 +2,7 @@
 import { autenticar, apenasBarbeiro } from '../middlewares/autenticar.js';
 import { Router } from 'express';
 import { listar, buscarPorId, criar, atualizar, excluir } from '../controllers/servicosController.js';
-import { autenticar } from '../middlewares/autenticar.js';
+
 
 const router = Router();
 

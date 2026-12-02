@@ -1,7 +1,6 @@
 import { autenticar, apenasBarbeiro } from '../middlewares/autenticar.js';
 import { Router } from 'express';
 import { listar, criar, atualizar, excluir } from '../controllers/categoriasController.js';
-import { autenticar } from '../middlewares/autenticar.js';
 
 const router = Router();
 
