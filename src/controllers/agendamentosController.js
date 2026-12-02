@@ -83,7 +83,11 @@ export async function atualizarStatus(req, res) {
   }
 
   // Cliente só pode cancelar o próprio agendamento; Barbeiro pode alterar qualquer um
-  if (req.usuario.perfil !== 'BARBEIRO') {
+  if (req.usuario.perfil === 'BARBEIRO') {
+    if (agendamento.barbeiroId !== req.usuario.id) {
+      throw new ErroApi(403, 'Este agendamento pertence a outro barbeiro');
+    }
+  } else {
     if (agendamento.usuarioId !== req.usuario.id) {
       throw new ErroApi(403, 'Você não tem permissão para alterar este agendamento');
     }
@@ -102,4 +106,18 @@ export async function atualizarStatus(req, res) {
   });
 
   res.json(atualizado);
+}
+  export async function listar(req, res) {
+    const filtro = req.usuario.perfil === 'BARBEIRO'
+      ? { barbeiroId: req.usuario.id }
+      : { usuarioId: req.usuario.id };
+  
+    const agendamentos = await prisma.agendamento.findMany({
+      where: filtro,
+      include: incluirDetalhes,
+      orderBy: { dataHora: 'asc' },
+    });
+  
+    res.json(agendamentos);
+  
 }
