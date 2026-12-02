@@ -64,3 +64,13 @@ export async function criar(req, res) {
 
   res.status(201).json(novo);
 }
+  // GET /api/usuarios/barbeiros
+  export async function listarBarbeiros(req, res) {
+  const barbeiros = await prisma.usuario.findMany({
+    where: { perfil: 'BARBEIRO' },
+    select: { id: true, nome: true },
+    orderBy: { nome: 'asc' },
+  });
+  res.json(barbeiros);
+
+}

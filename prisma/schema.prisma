@@ -7,13 +7,14 @@ datasource db {
 }
 
 model Usuario {
-  id           Int           @id @default(autoincrement())
-  nome         String
-  email        String        @unique
-  senhaHash    String
-  perfil       String        @default("CLIENTE") // "CLIENTE" ou "BARBEIRO"
-  agendamentos Agendamento[]
-  criadoEm     DateTime      @default(now())
+  id                   Int           @id @default(autoincrement())
+  nome                 String
+  email                String        @unique
+  senhaHash            String
+  perfil               String        @default("CLIENTE")
+  criadoEm             DateTime      @default(now())
+  agendamentosCliente  Agendamento[] @relation("AgendamentosCliente")
+  agendamentosBarbeiro Agendamento[] @relation("AgendamentosBarbeiro")
 
   @@map("usuarios")
 }
@@ -45,13 +46,18 @@ model Servico {
 model Agendamento {
   id         Int      @id @default(autoincrement())
   dataHora   DateTime
-  status     String   @default("AGENDADO") // "AGENDADO", "CONCLUIDO", "CANCELADO"
+  status     String   @default("AGENDADO")
   observacao String?
-  usuarioId  Int
-  usuario    Usuario  @relation(fields: [usuarioId], references: [id])
+  criadoEm   DateTime @default(now())
+
   servicoId  Int
   servico    Servico  @relation(fields: [servicoId], references: [id])
-  criadoEm   DateTime @default(now())
+
+  usuarioId  Int
+  usuario    Usuario  @relation("AgendamentosCliente", fields: [usuarioId], references: [id])
+
+  barbeiroId Int?
+  barbeiro   Usuario? @relation("AgendamentosBarbeiro", fields: [barbeiroId], references: [id])
 
   @@map("agendamentos")
 }
